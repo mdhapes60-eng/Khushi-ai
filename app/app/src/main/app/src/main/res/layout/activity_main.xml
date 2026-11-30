@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0D0818"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="খুশি • লাইভ এআই সঙ্গী ও অ্যাসিস্ট্যান্ট"
+            android:textColor="#F8BBD0"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp" />
+
+        <!-- ওপরে মুড বাটনগুলো -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnMoodSweet"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="মিষ্টি ও হাসিখুশি"
+                    android:layout_marginEnd="8dp" />
+
+                <Button
+                    android:id="@+id/btnMoodPout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="অভিমানী"
+                    android:layout_marginEnd="8dp" />
+
+                <Button
+                    android:id="@+id/btnMoodAngry"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="রাগী"
+                    android:layout_marginEnd="8dp" />
+
+                <Button
+                    android:id="@+id/btnMoodEmotional"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="আবেগময়/কান্না"
+                    android:layout_marginEnd="8dp" />
+
+                <Button
+                    android:id="@+id/btnMoodSing"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="গান গাইতে ইচ্ছুক" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- মাঝখানে বড় জীবন্ত ঘূর্ণায়মান মাইক ও দাগ ব্যান্ডের ডিজাইন -->
+        <FrameLayout
+            android:layout_width="230dp"
+            android:layout_height="230dp"
+            android:layout_marginBottom="12dp">
+
+            <View
+                android:id="@+id/ringOuter"
+                android:layout_width="230dp"
+                android:layout_height="230dp"
+                android:layout_gravity="center"
+                android:background="@drawable/mic_ring_band" />
+
+            <ImageButton
+                android:id="@+id/btnBigMic"
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:layout_gravity="center"
+                android:background="#E91E63"
+                android:contentDescription="লাইভ মাইক"
+                android:src="@android:drawable/ic_btn_speak_now"
+                android:tint="#FFFFFF" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="মাইকে চাপ দিন — লাইভ কথা বলুন"
+            android:textColor="#E1BEE7"
+            android:textSize="14sp"
+            android:layout_marginBottom="14dp" />
+
+        <!-- এক পাশে মেমোরি, অন্য পাশে সেভ হিস্ট্রি -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="2"
+            android:layout_marginBottom="14dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="150dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:background="#1A102E"
+                android:padding="10dp"
+                android:layout_marginEnd="6dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="স্মৃতি (Memory)"
+                    android:textColor="#FF80AB"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etMemory"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:hint="খুশি যা মনে রাখবে..."
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#8879A6"
+                    android:textSize="12sp"
+                    android:background="@null"
+                    android:gravity="top" />
+
+                <Button
+                    android:id="@+id/btnSaveMemory"
+                    android:layout_width="match_parent"
+                    android:layout_height="36dp"
+                    android:text="মেমোরি সেভ"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="150dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:background="#1A102E"
+                android:padding="10dp"
+                android:layout_marginStart="6dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="সেভ হিস্ট্রি"
+                    android:textColor="#82B1FF"
+                    android:textStyle="bold" />
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/tvHistory"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#EDE7F6"
+                        android:textSize="11sp" />
+                </ScrollView>
+
+                <Button
+                    android:id="@+id/btnClearHistory"
+                    android:layout_width="match_parent"
+                    android:layout_height="36dp"
+                    android:text="হিস্ট্রি মুছুন"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- সেটিংস: Gemini ও Groq পার্সোনাল API Keys -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#160D26"
+            android:padding="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="সেটিংস (পার্সোনাল ফ্রি API Keys ও ভয়েস)"
+                android:textColor="#CE93D8"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <EditText
+                android:id="@+id/etGeminiKey"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Gemini API Key (দ্রুত প্রধান ব্রেইন)"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8879A6"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/etGroqKey"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Groq API Key (অতি দ্রুত ব্যাকআপ ব্রেইন)"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8879A6"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnSaveSettings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="সেটিংস সেভ করুন"
+                android:layout_marginTop="6dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
+                  
